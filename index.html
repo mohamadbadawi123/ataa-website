@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ataa Group</title>
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Arial", sans-serif;
+        background: url("BAK1.jpg") no-repeat center center fixed;
+        background-size: cover;
+        padding-top: 60px;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to left,
+          rgba(0, 0, 0, 0.1),
+          rgba(0, 0, 0, 1)
+        );
+        z-index: -1;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      .logo img {
+        height: 60px;
+      }
+
+      nav {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: #ddd;
+      }
+
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 140px 60px 20px;
+        gap: 40px;
+      }
+
+      .hero-text {
+        max-width: 50%;
+        color: rgb(255, 119, 0);
+      }
+
+      .hero-text h1 {
+        font-weight: bold;
+        font-size: 60px;
+        margin-bottom: 10px;
+      }
+
+      .hero-text h2 {
+        font-size: 24px;
+        color: #ffffff;
+        margin-bottom: 20px;
+      }
+
+      .hero-text p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #ffffff;
+      }
+
+      .products-title {
+        text-align: right;
+        font-size: 36px;
+        color: #ffffff;
+        font-weight: bold;
+        margin-top: 40px;
+        margin-bottom: 30px;
+        position: absolute;
+        right: 0;
+        margin-right: 170px;
+      }
+
+      .cards {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        perspective: 1000px;
+        margin-top: 110px;
+        margin-right: 60px;
+      }
+
+      .card-wrapper {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        animation: rotateCylinder 20s linear infinite;
+        transition: animation-play-state 0.3s ease;
+      }
+
+      .card-wrapper:hover {
+        animation-play-state: paused;
+      }
+
+      .card {
+        position: absolute;
+        width: 180px;
+        height: 200px;
+        background-color: rgba(255, 255, 255, 0.8);
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        left: 60px;
+        top: 40px;
+        transform-origin: center center;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card img {
+        width: 100%;
+        height: 70%;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .card h3 {
+        font-size: 16px;
+        margin-top: 10px;
+        color: #333;
+      }
+
+      @keyframes rotateCylinder {
+        from {
+          transform: rotateY(0deg);
+        }
+        to {
+          transform: rotateY(360deg);
+        }
+      }
+
+      /* Floating Button + Social Icons */
+      .floating-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #ff6600;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 999;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        transition: background-color 0.3s;
+      }
+
+      .floating-button:hover {
+        background-color: #e65c00;
+      }
+
+      .social-icons {
+        position: fixed;
+        bottom: 100px;
+        right: 38px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        transition: all 0.4s ease-in-out;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .social-icons.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .social-icons a {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s, background-color 0.3s;
+      }
+
+      .social-icons a.whatsapp {
+        background-color: #25d366;
+      }
+      .social-icons a.instagram {
+        background-color: #e1306c;
+      }
+      .social-icons a.facebook {
+        background-color: #3b5998;
+      }
+
+      .social-icons a:hover {
+        transform: scale(1.1);
+      }
+
+      /* Media Queries for Mobile Responsiveness */
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 15px 20px;
+        }
+
+        .logo img {
+          height: 50px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 15px;
+          align-items: flex-start;
+        }
+
+        .hero {
+          flex-direction: column;
+          padding: 120px 20px 20px;
+          gap: 40px;
+        }
+
+        .hero-text {
+          max-width: 100%;
+          text-align: center;
+        }
+
+        .hero-text h1 {
+          font-size: 36px;
+        }
+
+        .hero-text h2 {
+          font-size: 20px;
+        }
+
+        .hero-text p {
+          font-size: 16px;
+        }
+
+        .products-title {
+          position: static;
+          text-align: center;
+          margin: 30px auto 10px;
+          font-size: 28px;
+        }
+
+        .cards {
+          margin: 30px auto;
+          width: 250px;
+          height: 250px;
+        }
+
+        .card {
+          width: 160px;
+          height: 180px;
+          left: 45px;
+          top: 35px;
+        }
+
+        .social-icons {
+          right: 20px;
+          bottom: 90px;
+        }
+
+        .floating-button {
+          right: 20px;
+          bottom: 20px;
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="ATAA LOGO1.png" alt="Logo" />
+      </div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">About Us</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>ATAA Group</h1>
+        <h2>FOR INTERNATIONAL TRADE</h2>
+        <p>
+          We are a professional entity committed to delivering integrated
+          solutions with the highest standards of quality and professionalism.
+          Driven by a clear vision of excellence and sustainability, we strive
+          to build long-term strategic partnerships with our clients through
+          reliable services and a focus on innovation, efficiency, and
+          responsibility.<br /><br />
+          Our values—integrity, quality, and teamwork—guide everything we do. We
+          believe continuous development is key to growth, so we invest in our
+          teams and adopt best practices to ensure lasting value for all
+          stakeholders.
+        </p>
+      </div>
+
+      <div class="products-title">Our Products</div>
+
+      <div class="cards">
+        <div class="card-wrapper">
+          <div
+            class="card"
+            style="transform: rotateY(0deg) translateZ(200px)"
+            onclick="window.location.href='file:///C:/Users/VICTUS/Desktop/ataa/Oil%20Producte/Oil_Products.html'"
+          >
+            <img src="oil1.png" alt="Product 1" />
+            <h3>Car oil</h3>
+          </div>
+          <div
+            class="card"
+            style="transform: rotateY(90deg) translateZ(200px)"
+            onclick="window.location.href='file:///C:/Users/VICTUS/Desktop/ataa/Detergents/Detergents.html'"
+          >
+            <img src="14.png" alt="Product 2" />
+            <h3>Detergents</h3>
+          </div>
+          <div
+            class="card"
+            style="transform: rotateY(180deg) translateZ(200px)"
+            onclick="window.location.href='file:///C:/Users/VICTUS/Desktop/ataa/Renewalble%20energy/Renewable%20energy.html'"
+          >
+            <img src="qqqqqqqqqqqqq.png" alt="Product 3" />
+            <h3>Renewable energy</h3>
+          </div>
+          <div
+            class="card"
+            style="transform: rotateY(270deg) translateZ(200px)"
+            onclick="window.location.href='https://example.com'"
+          >
+            <img src="AKYOL LOGO.png" alt="Product 4" />
+            <h3>Logistics</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Icons -->
+    <div id="socialIcons" class="social-icons">
+      <a href="https://wa.me/your-number" target="_blank" class="whatsapp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://instagram.com/" target="_blank" class="instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://facebook.com/" target="_blank" class="facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+    </div>
+
+    <!-- Floating Button -->
+    <div class="floating-button" onclick="toggleSocialIcons()">
+      <i class="fas fa-plus"></i>
+    </div>
+
+    <script>
+      function toggleSocialIcons() {
+        const icons = document.getElementById("socialIcons");
+        icons.classList.toggle("show");
+      }
+    </script>
+  </body>
+</html>
